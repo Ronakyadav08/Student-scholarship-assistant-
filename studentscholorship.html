@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Scholarship Eligibility Assistant helps students find scholarships matching their academic and personal criteria.">
+  <title>Scholarship Eligibility Assistant</title>
+  <style>
+/* CSS Variables */
+:root {
+  --blue: #1f4e79;
+  --light: #eef3f8;
+  --accent: #e0a526;
+  --text: #1c2630;
+  --white: #ffffff;
+}
+
+/* Box model reset */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--light);
+}
+
+/* Header and navigation (Flexbox) */
+header {
+  background-color: var(--blue);
+  color: var(--white);
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+
+nav a:hover {
+  border-bottom-color: var(--accent);
+}
+
+/* Sections */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+section {
+  background-color: var(--white);
+  padding: 24px;
+  margin-bottom: 24px;
+  border-radius: 8px;
+}
+
+h2 {
+  color: var(--blue);
+  margin-top: 0;
+}
+
+#hero {
+  background-color: var(--blue);
+  color: var(--white);
+}
+
+#hero h2 {
+  color: var(--white);
+  font-size: 2rem;
+}
+
+/* Buttons */
+.button,
+button {
+  background-color: var(--accent);
+  color: var(--text);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background-color 0.3s;
+}
+
+.button:hover,
+button:hover {
+  background-color: #c78f14;
+}
+
+/* Cards (CSS Grid) */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.card {
+  border: 1px solid #c9d6e2;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.card h3 {
+  margin-top: 0;
+  color: var(--blue);
+}
+
+/* Forms */
+.filter-form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+fieldset {
+  border: 1px solid #c9d6e2;
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+}
+
+input,
+select,
+textarea {
+  padding: 8px;
+  border: 1px solid #9fb3c6;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--accent);
+  border-color: var(--blue);
+}
+
+input[type="radio"] {
+  margin-left: 8px;
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+th,
+td {
+  padding: 10px;
+  border: 1px solid #c9d6e2;
+  text-align: left;
+}
+
+th {
+  background-color: var(--blue);
+  color: var(--white);
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--light);
+}
+
+/* Pseudo-element */
+#rules li::marker {
+  color: var(--accent);
+}
+
+footer {
+  background-color: var(--blue);
+  color: var(--white);
+  text-align: center;
+  padding: 16px;
+}
+
+/* Responsive Design (media queries) */
+@media (max-width: 800px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+  <header>
+    <h1>Scholarship Eligibility Assistant</h1>
+    <nav>
+      <a href="#scholarships">Scholarships</a>
+      <a href="#rules">Eligibility Rules</a>
+      <a href="#profile">My Profile</a>
+      <a href="#deadlines">Deadlines</a>
+      <a href="#saved">Saved</a>
+      <a href="#status">Status</a>
+      <a href="#admin">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="hero">
+      <h2>Don't miss a scholarship you qualify for</h2>
+      <p>Eligibility conditions are spread across notices and documents. Enter your details once and see which scholarships match.</p>
+      <a class="button" href="#profile">Create my profile</a>
+    </section>
+
+    <!-- Scholarship database + search/filter -->
+    <section id="scholarships">
+      <h2>Scholarship Database</h2>
+
+      <form class="filter-form" action="#" method="get">
+        <label for="search">Search</label>
+        <input type="search" id="search" name="search" placeholder="Scholarship name">
+
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option value="">All</option>
+          <option value="merit">Merit-based</option>
+          <option value="need">Need-based</option>
+          <option value="sports">Sports</option>
+        </select>
+
+        <button type="submit">Filter</button>
+      </form>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3>National Merit Scholarship</h3>
+          <p>For students with 85% or more in the previous exam.</p>
+          <p><strong>Amount:</strong> ₹50,000</p>
+          <p><strong>Last date:</strong> 15 Jan 2027</p>
+          <button type="button">Save</button>
+        </article>
+
+        <article class="card">
+          <h3>Need-Based Fee Support</h3>
+          <p>For students whose family income is below ₹3,00,000 a year.</p>
+          <p><strong>Amount:</strong> ₹30,000</p>
+          <p><strong>Last date:</strong> 28 Feb 2027</p>
+          <button type="button">Save</button>
+        </article>
+
+        <article class="card">
+          <h3>Young Sports Achiever Award</h3>
+          <p>For students who played at state level or above.</p>
+          <p><strong>Amount:</strong> ₹25,000</p>
+          <p><strong>Last date:</strong> 10 Mar 2027</p>
+          <button type="button">Save</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Eligibility rules -->
+    <section id="rules">
+      <h2>Eligibility Rules</h2>
+      <ul>
+        <li>Minimum percentage in the last exam</li>
+        <li>Maximum annual family income</li>
+        <li>Course and year of study</li>
+        <li>Category and state of residence</li>
+        <li>Achievements, such as sports or cultural awards</li>
+      </ul>
+    </section>
+
+    <!-- Student profile + matching -->
+    <section id="profile">
+      <h2>Student Profile</h2>
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Your details</legend>
+
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+
+          <label for="percent">Last exam percentage</label>
+          <input type="number" id="percent" name="percent" min="0" max="100" required>
+
+          <label for="income">Annual family income (₹)</label>
+          <input type="number" id="income" name="income" min="0">
+
+          <label for="course">Course</label>
+          <select id="course" name="course">
+            <option>B.Tech</option>
+            <option>BCA</option>
+            <option>B.Sc</option>
+          </select>
+
+          <label>Gender</label>
+          <div class="inline">
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Female</label>
+            <input type="radio" id="male" name="gender" value="male">
+            <label for="male">Male</label>
+          </div>
+
+          <label for="date">Date of birth</label>
+          <input type="date" id="date" name="dob">
+
+          <button type="submit">Find matching scholarships</button>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- Deadlines -->
+    <section id="deadlines">
+      <h2>Upcoming Deadlines</h2>
+      <table>
+        <caption>Deadlines sorted by date</caption>
+        <thead>
+          <tr><th>Scholarship</th><th>Last date</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>National Merit Scholarship</td><td>15 Jan 2027</td></tr>
+          <tr><td>Need-Based Fee Support</td><td>28 Feb 2027</td></tr>
+          <tr><td>Young Sports Achiever Award</td><td>10 Mar 2027</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Saved scholarships -->
+    <section id="saved">
+      <h2>Saved Scholarships</h2>
+      <ol>
+        <li>National Merit Scholarship</li>
+        <li>Need-Based Fee Support</li>
+      </ol>
+    </section>
+
+    <!-- Application status -->
+    <section id="status">
+      <h2>Application Status</h2>
+      <table>
+        <thead>
+          <tr><th>Scholarship</th><th>Applied on</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>National Merit Scholarship</td><td>02 Dec 2026</td><td>Under review</td></tr>
+          <tr><td>Need-Based Fee Support</td><td>Not applied</td><td>Pending</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Admin CRUD (design only) -->
+    <section id="admin">
+      <h2>Admin: Manage Scholarships</h2>
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Add or update a scholarship</legend>
+
+          <label for="title">Scholarship name</label>
+          <input type="text" id="title" name="title" required>
+
+          <label for="min-percent">Minimum percentage</label>
+          <input type="number" id="min-percent" name="min-percent" min="0" max="100">
+
+          <label for="last-date">Last date</label>
+          <input type="date" id="last-date" name="last-date">
+
+          <label for="details">Details</label>
+          <textarea id="details" name="details" rows="3"></textarea>
+
+          <button type="submit">Add</button>
+          <button type="reset">Clear</button>
+        </fieldset>
+      </form>
+
+      <table>
+        <thead>
+          <tr><th>Scholarship</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>National Merit Scholarship</td><td><button type="button">Edit</button> <button type="button">Delete</button></td></tr>
+          <tr><td>Need-Based Fee Support</td><td><button type="button">Edit</button> <button type="button">Delete</button></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Scholarship Eligibility Assistant | CSE326 Internet Programming</p>
+  </footer>
+
+</body>
+</html>
